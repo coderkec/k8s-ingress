@@ -21,4 +21,9 @@ spec:
         imagePullPolicy: Always
         ports:
         - containerPort: 8000
+        envFrom:
+        - secretRef:
+            name: kma-api-env
+        - secretRef:
+            name: energy-api-env
 

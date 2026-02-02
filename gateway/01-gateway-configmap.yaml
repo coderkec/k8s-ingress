@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: team2-gateway-nginx-conf
+  namespace: team2
+data:
+  nginx.conf: |
+    events {}
+    http {
+      server {
+        listen 8080;
+
+        location = /health {
+          return 200 "ok\n";
+          add_header Content-Type text/plain;
+        }
+
+        location /weather/ {
+          proxy_pass http://kma-api:8000/;
+          proxy_set_header Host $host;
+          proxy_set_header X-Real-IP $remote_addr;
+        }
+
+        location /energy/ {
+          proxy_pass http://energy-api:8000/;
+          proxy_set_header Host $host;
+          proxy_set_header X-Real-IP $remote_addr;
+        }
+      }
+    }

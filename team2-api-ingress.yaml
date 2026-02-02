@@ -4,33 +4,25 @@ metadata:
   name: team2-api-ingress
   namespace: team2
   annotations:
-    nginx.ingress.kubernetes.io/rewrite-target: /weather$2
+    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    nginx.ingress.kubernetes.io/use-regex: "true"
 spec:
   ingressClassName: nginx
   rules:
   - http:
       paths:
-      - path: /api/weather(/|$)(.*)
+      - path: /api(/|$)(weather.*)
         pathType: ImplementationSpecific
         backend:
           service:
-            name: api-svc
+            name: kma-api
             port:
-              number: 3000
-
-      - path: /api/energy(/|$)(.*)
+              number: 8000
+      - path: /api(/|$)(energy.*)
         pathType: ImplementationSpecific
         backend:
           service:
             name: energy-api
             port:
               number: 8000
-
-      - path: /api/map(/|$)(.*)
-        pathType: ImplementationSpecific
-        backend:
-          service:
-            name: map-api
-            port:
-              number: 80
 

@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kma-api
+  namespace: team2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kma-api
+  template:
+    metadata:
+      labels:
+        app: kma-api
+    spec:
+      imagePullSecrets:
+      - name: harbor-pull
+      containers:
+      - name: kma-api
+        image: 10.2.2.40:5000/library/kma-api:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - secretRef:
+            name: kma-api-env
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: energy-api
+  namespace: team2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: energy-api
+  template:
+    metadata:
+      labels:
+        app: energy-api
+    spec:
+      imagePullSecrets:
+      - name: harbor-pull
+      containers:
+      - name: energy-api
+        image: 10.2.2.40:5000/library/energy-api:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8000
+        envFrom:
+        - secretRef:
+            name: energy-api-env
